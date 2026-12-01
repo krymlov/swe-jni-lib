@@ -1,5 +1,5 @@
 @echo off
-rem Builds x64\Release\swe-2.10.03j6f.dll (the JNI library, 64-bit) with MSVC:
+rem Builds x64\Release\swe-2.10.04.dll (the JNI library, 64-bit) with MSVC:
 rem Swiss Ephemeris sources of swisseph-2026 (upstream master + segment fix) and
 rem swejni.c, the same compiler and options as build_swedll.bat of swisseph-2026.
 rem
@@ -33,7 +33,7 @@ rem the Swiss Ephemeris files: the argument, else %%SWE_EPHE%%, else ..\swe-java
 rem Run from PowerShell or cmd (not Git Bash): cmd /c "<full path>\build_dll.bat"
 rem ASCII only in this file: cmd reads it in the OEM code page.
 setlocal
-set "LIB_NAME=swe-2.10.03j6f"
+set "LIB_NAME=swe-2.10.04"
 set "SRC=%~dp0src"
 rem   set ARCH=x86 & set NOPGO=1 & build_dll.bat - 32-bit DLL into Win32\Release\ for a 32-bit JVM
 rem   (the bits of swedll32.dll of swisseph-2026, which JHora loads; the x64 build differs in ~5%
