@@ -29,7 +29,7 @@ rem   set NOPGO=1 & build_dll.bat   - plain /O2 /Ob1 DLL into x64\Release\, no t
 rem
 rem Needs: Visual Studio 2026 (18) Build Tools with the C++ x64 tools; JAVA_HOME
 rem (jni.h, and java.exe for the training run, JDK 11+); an ephe directory with
-rem the Swiss Ephemeris files: the argument, else %%SWE_EPHE%%, else ..\swe-java-api\ephe.
+rem the Swiss Ephemeris files: the argument, else %%SWE_EPHE%%, else %%SWISSEPH_HOME%%\ephe (2.10.04 set).
 rem Run from PowerShell or cmd (not Git Bash): cmd /c "<full path>\build_dll.bat"
 rem ASCII only in this file: cmd reads it in the OEM code page.
 setlocal
@@ -45,7 +45,7 @@ if "%ARCH%"=="x86" set "OUT=%~dp0Win32\Release"
 set "TRAIN=%~dp0pgo\SwephExp.java"
 set "EPHE=%~1"
 if "%EPHE%"=="" set "EPHE=%SWE_EPHE%"
-if "%EPHE%"=="" set "EPHE=%~dp0..\swe-java-api\ephe"
+if "%EPHE%"=="" set "EPHE=%SWISSEPH_HOME%\ephe"
 set "VS=C:\Program Files (x86)\Microsoft Visual Studio"
 set "PATH=%PATH%;%VS%\Installer"
 set "FILES=swecl.c swedate.c swehel.c swehouse.c swejni.c swejpl.c swemmoon.c swemplan.c sweph.c swephlib.c"
